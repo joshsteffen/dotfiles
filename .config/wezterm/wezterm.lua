@@ -5,7 +5,7 @@ local config = wezterm.config_builder()
 config.use_fancy_tab_bar = false
 config.hide_tab_bar_if_only_one_tab = true
 config.font = wezterm.font 'monospace'
-config.font_size = 10
+config.font_size = 10.5
 
 local copy_or_ctrl_c = wezterm.action_callback(function(window, pane)
     if window:get_selection_text_for_pane(pane):len() == 0 then

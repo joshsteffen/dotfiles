@@ -16,13 +16,15 @@ local copy_or_ctrl_c = wezterm.action_callback(function(window, pane)
     end
 end)
 
-local paste_or_ctrl_v = wezterm.action_callback(function(window, pane)
-    if pane:is_alt_screen_active() then
-        window:perform_action(act.SendKey { mods = 'CTRL', key = 'v' }, pane)
-    else
-        window:perform_action(act.PasteFrom 'Clipboard', pane)
-    end
-end)
+local function paste_or_ctrl_v(default_to_paste)
+    return wezterm.action_callback(function(window, pane)
+        if default_to_paste == pane:is_alt_screen_active() then
+            window:perform_action(act.SendKey { mods = 'CTRL', key = 'v' }, pane)
+        else
+            window:perform_action(act.PasteFrom 'Clipboard', pane)
+        end
+    end)
+end
 
 local edit_config = act.SpawnCommandInNewWindow {
     args = { os.getenv("SHELL"), "-ci", "$EDITOR $WEZTERM_CONFIG_FILE" }
@@ -31,8 +33,8 @@ local edit_config = act.SpawnCommandInNewWindow {
 config.keys = {
     { mods = 'CTRL',       key = 'c', action = copy_or_ctrl_c },
     { mods = 'CTRL|SHIFT', key = 'c', action = edit_config },
-    { mods = 'CTRL',       key = 'v', action = paste_or_ctrl_v },
-    { mods = 'CTRL|SHIFT', key = 'v', action = act.SendKey { mods = 'CTRL', key = 'v' } },
+    { mods = 'CTRL',       key = 'v', action = paste_or_ctrl_v(true) },
+    { mods = 'CTRL|SHIFT', key = 'v', action = paste_or_ctrl_v(false) },
 }
 
 return config

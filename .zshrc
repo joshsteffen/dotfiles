@@ -1,12 +1,15 @@
 ZSH_THEME="robbyrussell"
+ZSH_THEME_VIRTUALENV_PREFIX=" ("
+ZSH_THEME_VIRTUALENV_SUFFIX=")"
 VI_MODE_SET_CURSOR=true
 MODE_INDICATOR=" "
 
-plugins=(colored-man-pages direnv git vi-mode fzf zoxide)
+plugins=(colored-man-pages direnv git vi-mode fzf virtualenv zoxide)
 
 source $HOME/.oh-my-zsh/oh-my-zsh.sh
 
 PROMPT="%(?:%{$fg_bold[green]%}%1{%} :%{$fg_bold[red]%}%1{%} )"
+PROMPT+='%{$fg[default]%}$(virtualenv_prompt_info)'
 PROMPT+=" %{$fg[default]%}%n@%m"
 PROMPT+=" %{$fg[cyan]%}%~"
 PROMPT+="%{$reset_color%}"

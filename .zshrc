@@ -22,6 +22,7 @@ export PYTHON_BASIC_REPL=1
 export PATH=$HOME/.local/bin:$HOME/.cargo/bin:$PATH
 
 alias cat="bat --paging=never --style=snip"
+alias dots="git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME"
 alias hx=helix
 alias ls="eza --icons=auto"
 alias tree="ls -T"

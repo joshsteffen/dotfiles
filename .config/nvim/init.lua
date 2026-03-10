@@ -236,6 +236,11 @@ vim.o.expandtab = true
 vim.o.shiftwidth = 4
 vim.o.softtabstop = 4
 
+vim.o.foldmethod = "expr"
+vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.o.foldtext = ""
+vim.o.foldlevelstart = 99
+
 -- Only highlight matches while searching
 vim.o.hlsearch = false
 vim.api.nvim_create_autocmd("CmdLineEnter", { pattern = "/,\\?", command = "set hlsearch" })

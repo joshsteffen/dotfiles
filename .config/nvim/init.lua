@@ -78,19 +78,6 @@ vim.lsp.config("lua_ls", {
   },
 })
 
-vim.lsp.config("pylsp", {
-  settings = {
-    pylsp = {
-      plugins = {
-        autopep8 = { enabled = false },
-        black = { enabled = true },
-        isort = { enabled = false },
-        pycodestyle = { maxLineLength = 88 },
-      },
-    },
-  },
-})
-
 vim.lsp.config("rust_analyzer", {
   settings = {
     ["rust-analyzer"] = {
@@ -102,7 +89,7 @@ vim.lsp.config("rust_analyzer", {
 vim.lsp.enable({
   "clangd",
   "lua_ls",
-  "pylsp",
+  "ruff",
   "rust_analyzer",
 })
 

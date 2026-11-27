@@ -18,6 +18,7 @@ vim.schedule(function()
       src = "https://github.com/saghen/blink.cmp",
       version = vim.version.range("1.*")
     },
+    "https://github.com/stevearc/conform.nvim",
     "https://github.com/j-hui/fidget.nvim",
     "https://github.com/folke/flash.nvim",
     "https://github.com/rafamadriz/friendly-snippets",
@@ -33,6 +34,12 @@ vim.schedule(function()
     signature = { enabled = true },
   })
   require("bqf").setup({ preview = { winblend = 0 } })
+  require("conform").setup({
+    default_format_opts = { lsp_format = "fallback" },
+    format_on_save = function()
+      if vim.g.disable_autoformat then return nil else return {} end
+    end
+  })
   require("fidget").setup({})
   require("flash").setup({
     modes = {
@@ -97,19 +104,6 @@ vim.lsp.enable({
   "lua_ls",
   "pylsp",
   "rust_analyzer",
-})
-
-vim.api.nvim_create_autocmd("LspAttach", {
-  callback = function(event)
-    vim.api.nvim_create_autocmd("BufWritePre", {
-      buffer = event.buf,
-      callback = function()
-        if not vim.g.disable_autoformat then
-          vim.lsp.buf.format({ id = event.data.client_id })
-        end
-      end
-    })
-  end,
 })
 
 --

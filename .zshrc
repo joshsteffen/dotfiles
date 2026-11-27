@@ -4,7 +4,17 @@ ZSH_THEME_VIRTUALENV_SUFFIX=")"
 VI_MODE_SET_CURSOR=true
 MODE_INDICATOR=" "
 
-plugins=(colored-man-pages direnv git vi-mode fzf virtualenv zoxide)
+plugins=(
+    colored-man-pages
+    direnv
+    git
+    vi-mode
+    fzf
+    virtualenv
+    zoxide
+    zsh-autosuggestions
+    zsh-syntax-highlighting
+)
 
 source $HOME/.oh-my-zsh/oh-my-zsh.sh
 
@@ -31,8 +41,6 @@ alias objdump="objdump -M intel -C"
 function yy() { yazi --cwd-file=/tmp/yazi-cwd "$@" && cd "$(cat /tmp/yazi-cwd)" }
 
 bindkey '^F' autosuggest-accept
-source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
-source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 ZLE_SPACE_SUFFIX_CHARS='|'
 zstyle ':completion:*' rehash true

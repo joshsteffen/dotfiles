@@ -25,7 +25,6 @@ vim.schedule(function()
     "https://github.com/folke/lazydev.nvim",
     "https://github.com/windwp/nvim-autopairs",
     "https://github.com/kevinhwang91/nvim-bqf",
-    "https://github.com/tpope/vim-surround",
     "https://github.com/folke/which-key.nvim",
   })
 
@@ -62,6 +61,19 @@ vim.schedule(function()
   MiniMisc.setup_restore_cursor()
   MiniMisc.setup_termbg_sync()
   require("mini.pick").setup({})
+  require('mini.surround').setup({
+    mappings = {
+      add = 'ys',
+      delete = 'ds',
+      find = '',
+      find_left = '',
+      highlight = '',
+      replace = 'cs',
+    },
+  })
+  vim.keymap.del("x", "ys")
+  vim.keymap.set("x", "S", [[:<C-u>lua MiniSurround.add("visual")<CR>]], { silent = true })
+  vim.keymap.set("n", "yss", "ys_", { remap = true })
   require("mini.trailspace").setup({})
   require("nvim-autopairs").setup({ ignored_next_char = "%S", })
 end)

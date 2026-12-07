@@ -35,6 +35,9 @@ vim.schedule(function()
   require("bqf").setup({ preview = { winblend = 0 } })
   require("conform").setup({
     default_format_opts = { lsp_format = "fallback" },
+    formatters_by_ft = {
+      python = { "ruff_fix", "ruff_format" },
+    },
     format_on_save = function()
       if vim.g.disable_autoformat then return nil else return {} end
     end
